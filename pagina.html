@@ -1,0 +1,240 @@
+// Unymak App Landing Page
+// Single-file React component (default export)
+// Tailwind CSS utility classes assumed to be available in the project
+// Instructions to deploy:
+// 1) Put this file as `src/App.jsx` in a Create React App / Vite React project with Tailwind configured.
+// 2) Build and deploy to Vercel / Netlify and point your domain `unymak.com` to the provided platform.
+// 3) Replace the placeholder images, icons, and download links below with your real assets.
+
+import React from "react";
+
+const features = [
+  {
+    title: "Autenticação Segura",
+    desc: "Login, registro e recuperação de senha com tokens seguros e autenticação social opcional.",
+    icon: "🔐",
+  },
+  {
+    title: "Sincronização em Tempo Real",
+    desc: "Dados sincronizados entre app e servidor para experiência contínua entre dispositivos.",
+    icon: "⚡",
+  },
+  {
+    title: "Painel Administrativo",
+    desc: "Área restrita para gerenciar usuários, conteúdo e métricas do app.",
+    icon: "📊",
+  },
+  {
+    title: "Notificações Push",
+    desc: "Envie comunicações importantes direto ao usuário com opt-in.",
+    icon: "🔔",
+  },
+];
+
+export default function App() {
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-white via-slate-50 to-slate-100 text-slate-900">
+      <header className="sticky top-0 z-40 backdrop-blur-sm bg-white/60 border-b border-slate-200">
+        <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+          <a href="/" className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-indigo-600 to-cyan-400 flex items-center justify-center text-white font-bold">U</div>
+            <div>
+              <div className="text-lg font-semibold">Unymak</div>
+              <div className="text-xs text-slate-500 -mt-1">App & Platform</div>
+            </div>
+          </a>
+
+          <nav className="hidden md:flex items-center gap-6 text-sm">
+            <a href="#features" className="hover:text-indigo-600">Recursos</a>
+            <a href="#screenshots" className="hover:text-indigo-600">Screenshots</a>
+            <a href="#pricing" className="hover:text-indigo-600">Planos</a>
+            <a href="#contact" className="hover:text-indigo-600">Contato</a>
+            <a href="#download" className="ml-2 inline-block px-4 py-2 bg-indigo-600 text-white rounded-lg shadow-sm hover:opacity-95">Baixar</a>
+          </nav>
+
+          <div className="md:hidden">
+            <a href="#download" className="inline-block px-3 py-2 bg-indigo-600 text-white rounded-md text-sm">Baixar</a>
+          </div>
+        </div>
+      </header>
+
+      <main className="max-w-6xl mx-auto px-6 py-12">
+        {/* Hero */}
+        <section className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center py-12">
+          <div>
+            <h1 className="text-4xl md:text-5xl font-extrabold leading-tight">Unymak — seu app, superpoderizado</h1>
+            <p className="mt-4 text-slate-600 max-w-xl">Landing profissional para apresentar seu aplicativo, com página de downloads, recursos, screenshots e área para integrar o painel administrativo. Pronto para conectar com sua API e publicar nas lojas.</p>
+
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a id="download" href="#download" className="inline-flex items-center gap-3 bg-indigo-600 text-white px-5 py-3 rounded-xl shadow hover:opacity-95">
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M3 3a1 1 0 011-1h12a1 1 0 011 1v7a1 1 0 11-2 0V5H5v10h6a1 1 0 110 2H4a1 1 0 01-1-1V3z" /></svg>
+                Baixar App
+              </a>
+
+              <a href="#contact" className="inline-flex items-center gap-2 border border-slate-200 px-4 py-3 rounded-xl text-sm hover:bg-slate-50">Solicitar demo</a>
+            </div>
+
+            <div className="mt-6 flex items-center gap-6 text-sm text-slate-500">
+              <div>Disponível para <strong>iOS</strong> e <strong>Android</strong></div>
+              <div className="h-6 w-px bg-slate-200" />
+              <div>Compatível com <strong>desktop</strong> e <strong>web app</strong></div>
+            </div>
+
+            <div className="mt-6 text-xs text-slate-400">Dominio configurado: <strong>unymak.com</strong> (substitua os links de download e a API no arquivo <code>src/config.js</code>).</div>
+          </div>
+
+          <div className="order-first md:order-last flex justify-center">
+            <div className="relative w-full max-w-md">
+              <div className="rounded-3xl shadow-2xl overflow-hidden bg-gradient-to-b from-white to-slate-50 border border-slate-200">
+                <img alt="mockup" src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" className="w-full h-96 object-cover" />
+              </div>
+              <div className="-mt-6 flex justify-between text-xs text-slate-400">
+                <div>Primeira tela</div>
+                <div>Mockup</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Features */}
+        <section id="features" className="mt-16">
+          <h2 className="text-2xl font-bold">Recursos principais</h2>
+          <p className="text-slate-600 mt-2 max-w-2xl">Recursos pensados para uma experiência escalável e profissional, tanto para usuário final quanto para administradores.</p>
+
+          <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {features.map((f) => (
+              <div key={f.title} className="p-5 bg-white rounded-2xl border border-slate-200 shadow-sm">
+                <div className="text-3xl">{f.icon}</div>
+                <h3 className="mt-3 font-semibold">{f.title}</h3>
+                <p className="mt-2 text-sm text-slate-600">{f.desc}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Screenshots */}
+        <section id="screenshots" className="mt-16">
+          <h2 className="text-2xl font-bold">Screenshots</h2>
+          <p className="text-slate-600 mt-2 max-w-2xl">Mostre as telas mais importantes do seu app.</p>
+
+          <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className="rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm">
+              <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=1200&auto=format&fit=crop&s=placeholder" alt="s1" className="w-full h-56 object-cover" />
+            </div>
+            <div className="rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm">
+              <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1200&auto=format&fit=crop&s=placeholder" alt="s2" className="w-full h-56 object-cover" />
+            </div>
+            <div className="rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm">
+              <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop&s=placeholder" alt="s3" className="w-full h-56 object-cover" />
+            </div>
+          </div>
+        </section>
+
+        {/* Pricing / Plans */}
+        <section id="pricing" className="mt-16">
+          <h2 className="text-2xl font-bold">Planos</h2>
+          <p className="text-slate-600 mt-2 max-w-2xl">Comece grátis e escale conforme a demanda.</p>
+
+          <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="p-6 rounded-2xl border border-slate-200 bg-white">
+              <div className="text-sm font-semibold">Grátis</div>
+              <div className="mt-4 text-3xl font-bold">R$0<span className="text-base font-medium text-slate-500">/mês</span></div>
+              <ul className="mt-4 text-sm text-slate-600 space-y-2">
+                <li>Até 100 usuários</li>
+                <li>Recursos básicos</li>
+                <li>Suporte via e-mail</li>
+              </ul>
+              <div className="mt-6">
+                <button className="w-full py-3 rounded-lg bg-indigo-600 text-white">Começar</button>
+              </div>
+            </div>
+
+            <div className="p-6 rounded-2xl border border-indigo-100 bg-gradient-to-br from-white to-indigo-50 shadow-md">
+              <div className="text-sm font-semibold">Profissional</div>
+              <div className="mt-4 text-3xl font-bold">R$79<span className="text-base font-medium text-slate-500">/mês</span></div>
+              <ul className="mt-4 text-sm text-slate-600 space-y-2">
+                <li>Usuários ilimitados</li>
+                <li>Painel administrativo</li>
+                <li>APIs para integração</li>
+              </ul>
+              <div className="mt-6">
+                <button className="w-full py-3 rounded-lg bg-indigo-700 text-white">Assinar</button>
+              </div>
+            </div>
+
+            <div className="p-6 rounded-2xl border border-slate-200 bg-white">
+              <div className="text-sm font-semibold">Empresa</div>
+              <div className="mt-4 text-3xl font-bold">Sob consulta</div>
+              <ul className="mt-4 text-sm text-slate-600 space-y-2">
+                <li>Suporte dedicado</li>
+                <li>SLA e integração custom</li>
+                <li>Onboarding e treinamento</li>
+              </ul>
+              <div className="mt-6">
+                <button className="w-full py-3 rounded-lg border border-indigo-600 text-indigo-600">Falar com vendas</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Contact */}
+        <section id="contact" className="mt-16 mb-12">
+          <h2 className="text-2xl font-bold">Contato</h2>
+          <p className="text-slate-600 mt-2 max-w-2xl">Quer personalizar o site ou precisa de integração com backend? Envie uma mensagem.</p>
+
+          <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm">
+              <form onSubmit={(e) => { e.preventDefault(); alert('Obrigado! formulário enviado.'); }}>
+                <label className="block text-sm font-medium text-slate-700">Nome</label>
+                <input required className="mt-2 w-full rounded-lg border px-3 py-2" placeholder="Seu nome" />
+
+                <label className="block text-sm font-medium text-slate-700 mt-4">E-mail</label>
+                <input required type="email" className="mt-2 w-full rounded-lg border px-3 py-2" placeholder="seu@exemplo.com" />
+
+                <label className="block text-sm font-medium text-slate-700 mt-4">Mensagem</label>
+                <textarea required className="mt-2 w-full rounded-lg border px-3 py-2" rows={4} placeholder="Como podemos ajudar?" />
+
+                <div className="mt-4">
+                  <button type="submit" className="px-4 py-2 bg-indigo-600 text-white rounded-lg">Enviar mensagem</button>
+                </div>
+              </form>
+            </div>
+
+            <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm">
+              <h3 className="font-semibold">Dados</h3>
+              <p className="mt-2 text-sm text-slate-600">Endereço de contato, telefone e horário de atendimento.</p>
+
+              <ul className="mt-4 text-sm text-slate-600 space-y-2">
+                <li><strong>E-mail:</strong> contato@unymak.com</li>
+                <li><strong>Telefone:</strong> +55 (00) 0 0000-0000</li>
+                <li><strong>Horário:</strong> Seg–Sex 09:00–18:00 (BRT)</li>
+              </ul>
+
+              <div className="mt-6">
+                <a href="mailto:contato@unymak.com" className="inline-block px-4 py-2 rounded-lg border border-slate-200">Enviar e-mail</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Footer */}
+        <footer className="mt-12 py-8 border-t border-slate-200">
+          <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 px-6">
+            <div className="text-sm text-slate-600">© {new Date().getFullYear()} Unymak. Todos os direitos reservados.</div>
+            <div className="flex items-center gap-4 text-sm text-slate-500">
+              <a href="#privacy">Privacidade</a>
+              <a href="#terms">Termos</a>
+              <a href="#support">Suporte</a>
+            </div>
+          </div>
+        </footer>
+      </main>
+
+      {/* Floating sticky help button */}
+      <a href="mailto:contato@unymak.com" className="fixed right-6 bottom-6 bg-indigo-600 text-white px-4 py-3 rounded-full shadow-lg hidden md:flex items-center gap-3">
+        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M2.94 6.94a8 8 0 1011.32 0L10 1 2.94 6.94z" /></svg>
+        Suporte
+      </a>
+    </div>
+  );
+}
